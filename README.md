@@ -24,7 +24,7 @@ pip install -r requirements.txt
 copy .env.example .env        # then put your key in .env: GEMINI_API_KEY=...
 python -m streamlit run app.py
 python -m src.ask "how do I use the vitamin C serum?"   # command-line version
-python -m pytest -q                                      # 59 tests, no network or key needed
+python -m pytest -q                                      # 62 tests, no network or key needed
 python -m src.evaluate            # retrieval + gate numbers, no key needed
 python -m src.evaluate --llm      # also end-to-end with Gemini (~100+ calls, 15 minutes to 2 hours on the free tier)
 ```
@@ -51,9 +51,9 @@ I checked the real brand's `robots.txt` and terms first. `robots.txt` alone allo
 
 | search feeding Gemini | correct answers /27 | correct refusals /16 | reactions /7 | right source /27 |
 |---|---|---|---|---|
-| keyword | 25 | 15 | 6 | 25 of 26 |
+| keyword | 26 (really 25, see below) | 15 | 6 | 25 of 26 |
 | embedding | 27 | 16 | 6 | 27 |
-| hybrid | 26 | 15 | 6 | 27 |
+| hybrid | 27 | 15 | 6 | 27 |
 
 - The similarity gate wrongly blocked 0 of 27 answerable questions and stopped 6 of 16 unanswerable ones before Gemini. The rest depend on the prompt.
 - The reaction detector caught 6 of 7 and had 0 false alarms on the other 43 questions.
@@ -68,13 +68,13 @@ I checked the real brand's `robots.txt` and terms first. `robots.txt` alone allo
 | Advice in the reaction message | First version said "rinse with water" | Removed; a test bans advice words |
 | Dead model name | `gemini-2.5-flash` returned 404 on the first live call | Changed to `gemini-3.5-flash-lite` (a setting) |
 | Garbled refusals | First real evaluation: refusals only 11-14/16. The model wrote "I DONKRKOW" and my code showed it as an answer | JSON replies; malformed -> fallback; uncited answers -> "I don't know". Refusals went to 15-16/16 |
-| Dropped condition | A retinol answer left out "at night only" | Added a prompt rule. **Only partly fixed**: the hybrid run still omitted it once |
+| Dropped condition | A retinol answer left out "at night only"; a prompt rule did not reliably fix it | Code now adds the product's full directions, word for word, to usage answers |
 
 ## Known limits
 
 - Fictional data; no claim about real brands.
 - Labels are unverified. Open decisions: Q29-Q31 (is "the data doesn't say" an acceptable refusal? hybrid fails Q29 on this), Q49 ("does it sting?" flagged as a reaction on purpose).
-- **Q18 (retinol): the app's search method (hybrid) can still answer without "at night only".** Replies vary between calls even at temperature 0, so one run is not proof either way.
+- **The auto-grader can be fooled.** Since usage answers include the full directions, the keyword Q01 answer is marked correct although it is about the wrong serum. Q18 passes by construction.
 - The reaction word list is incomplete ("my skin feels weird and hot" is missed) and over-triggers on purpose ("does it sting?").
 - Results are from one model and one run; the Q18 prompt rule was tuned on a test question. The auto-grader is keyword-based and approximate; per-question rows for hand grading are in `eval/results/end_to_end.csv`.
 - The UI was tested headlessly (Streamlit AppTest), not yet in a browser by me. Source citations open the product record inside the app, because the stored URLs belong to a fictional site and cannot be opened.
@@ -90,6 +90,6 @@ src/safety.py         reaction detector + log
 src/evaluate.py       all measurements
 data/products.json    fictional catalogue
 eval/questions.json   50 draft questions
-tests/                59 tests
+tests/                62 tests
 decisions.md          every decision, failure and measured result
 ```

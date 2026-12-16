@@ -292,6 +292,14 @@ How to read this: 27 and 16 questions, so one question is 3.7 and 6.3 points. Th
 - 125 real calls, 0 API failures. The run took about 2 hours; the cause was not confirmed (rate-limit retries suspected).
 - Previous results kept in `eval/results/*_before_q18.*`.
 
+## D33. Usage answers carry the product's directions word for word (Q18 fix)
+
+- The prompt rule (D32) was not reliable, so code now appends the cited product's "how to use" text when the question is about usage ("how do/should/often/much...", "when do...", "start using") or a how-to-use passage was cited. "Can I use X with Y?" is deliberately not matched.
+- **Why code:** a safety condition such as "at night only" must not depend on the model's summarising.
+- **Trade-offs:** longer, partly repetitive answers; the usage-question pattern is incomplete; if retrieval cites the wrong product, that product's directions are shown (named, so visible).
+- Re-graded on the same cached model replies (0 new calls): answers keyword 26/27, embedding 27/27, hybrid 27/27; refusals unchanged.
+- **Read with care:** Q18 now passes by construction. The keyword Q01 pass is **false**: the answer is still about the wrong serum, and the grader is satisfied by words in the appended text. Keyword is really 25/27. This shows the keyword-based grader can be fooled by longer answers; hand grading is needed.
+
 ---
 
 ## Open questions (assumptions until answered)

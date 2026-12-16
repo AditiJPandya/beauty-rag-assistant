@@ -109,3 +109,29 @@ def test_missing_api_key_raises_so_fallback_triggers(monkeypatch):
     monkeypatch.setattr(config, "GEMINI_API_KEY", "")
     with pytest.raises(RuntimeError):
         gemini_llm("hi")
+
+
+# ---- usage answers carry the product's directions word for word ----
+DIRECTIONS = {"X": {"text": "Night Serum - how to use: Use at night only."}}
+
+
+def usage_bot(field, tmp_path):
+    p = dict(passage(1), product_id="X", field=field)
+    retrievers = {"hybrid": FakeRetriever([p]),
+                  "embedding": FakeRetriever([dict(p, score=0.8)])}
+    return Assistant(retrievers, llm_fn=lambda _: reply(True, "Start twice a week."),
+                     min_similarity=0.4, reaction_log=tmp_path / "r.jsonl",
+                     directions=DIRECTIONS)
+
+
+@pytest.mark.parametrize("question,field", [
+    ("How should I start using the serum?", "faq"),
+    ("Is it for the evening?", "how to use"),
+])
+def test_usage_answer_includes_full_directions(question, field, tmp_path):
+    assert "Use at night only." in usage_bot(field, tmp_path).ask(question)["text"]
+
+
+def test_compatibility_answer_gets_no_directions(tmp_path):
+    r = usage_bot("faq", tmp_path).ask("Can I use it with the AHA serum?")
+    assert "Full directions" not in r["text"]

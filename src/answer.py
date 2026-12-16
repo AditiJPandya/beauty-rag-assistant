@@ -7,6 +7,7 @@ ask() always returns a dict:
     passages the retrieved passages (for display and for evaluation)
 """
 import json
+import re
 
 from src import config
 from src.chunking import make_chunks
@@ -45,6 +46,27 @@ RESPONSE_SCHEMA = {
     },
     "required": ["answerable", "answer", "citations"],
 }
+
+
+# "How do I use it?" style questions. "Can I use X with Y?" is deliberately not matched.
+USAGE_QUESTION = re.compile(
+    r"\bhow (do|should|can|to|often|much|long)\b|\bwhen (do|should|can)\b|\bstart(ing)? using\b",
+    re.IGNORECASE)
+
+
+def usage_directions(question, cited_passages, directions):
+    """Verbatim "how to use" text for the cited products, when the answer is about usage.
+    The model may shorten directions and drop a condition such as "at night only";
+    this text comes straight from the data, so it cannot."""
+    about_usage = bool(USAGE_QUESTION.search(question))
+    blocks = []
+    for p in cited_passages:
+        chunk = directions.get(p.get("product_id"))
+        if chunk and (about_usage or p.get("field") == "how to use"):
+            block = "**Full directions** - " + chunk["text"].replace(" - how to use:", ":", 1)
+            if block not in blocks:
+                blocks.append(block)
+    return blocks
 
 
 def build_prompt(question, passages):
@@ -96,8 +118,12 @@ def _unique_urls(passages):
 
 class Assistant:
     def __init__(self, retrievers, llm_fn=gemini_llm, min_similarity=None,
-                 top_k=None, reaction_log=None, context="hybrid"):
+                 top_k=None, reaction_log=None, context="hybrid", directions=None):
         self.retrievers = retrievers
+        if directions is None:
+            directions = {c["product_id"]: c for c in make_chunks(load_products())
+                          if c["field"] == "how to use"}
+        self.directions = directions
         self.context = context  # which search feeds passages to Gemini (for the Step 5 comparison)
         self.llm = llm_fn
         self.min_similarity = config.MIN_SIMILARITY if min_similarity is None else min_similarity
@@ -142,6 +168,8 @@ class Assistant:
         if not answerable or not answer or not cited:
             return {"kind": "no_answer", "text": IDK, "sources": [], "passages": passages}
 
-        sources = _unique_urls([passages[n - 1] for n in cited])
+        used = [passages[n - 1] for n in cited]
+        sources = _unique_urls(used)
         text = f"{answer} " + "".join(f"[{n}]" for n in cited)
+        text = "\n\n".join([text] + usage_directions(question, used, self.directions))
         return {"kind": "answer", "text": text, "sources": sources, "passages": passages}
