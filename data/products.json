@@ -1,0 +1,289 @@
+{
+  "_meta": {
+    "brand": "Kiruva Skin (FICTIONAL)",
+    "note": "Invented brand and invented products for a portfolio demo. Not a real company, not affiliated with any real brand. Prices, ingredients and claims are made up.",
+    "currency": "INR"
+  },
+  "products": [
+    {
+      "id": "KS-001", "name": "Gentle Foam Cleanser", "category": "Cleanser", "price": 349, "currency": "INR",
+      "ingredients": ["Aqua", "Cocamidopropyl Betaine", "Glycerin", "Sodium Cocoyl Glycinate", "Panthenol", "Aloe Barbadensis Leaf Juice", "Allantoin", "Citric Acid", "Phenoxyethanol"],
+      "how_to_use": "Wet your face, massage a coin-sized amount for 30 seconds, then rinse with water. Use morning and night.",
+      "claims": ["Sulfate-free", "Fragrance-free", "pH 5.5, suited to daily use"],
+      "faqs": [
+        {"question": "Is this cleanser fragrance-free?", "answer": "Yes, the Gentle Foam Cleanser contains no added fragrance."},
+        {"question": "Does it remove makeup?", "answer": "It removes light makeup. For waterproof makeup, cleanse first with the Micellar Cleansing Water."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/gentle-foam-cleanser"
+    },
+    {
+      "id": "KS-002", "name": "Salicylic Acid Clarifying Cleanser", "category": "Cleanser", "price": 399, "currency": "INR",
+      "ingredients": ["Aqua", "Salicylic Acid", "Cocamidopropyl Betaine", "Glycerin", "Zinc PCA", "Green Tea Extract", "Sodium Hydroxide", "Phenoxyethanol"],
+      "how_to_use": "Massage onto wet skin for 30 seconds and rinse. Start with once a day, preferably at night, and increase only if your skin is comfortable.",
+      "claims": ["Contains 1% salicylic acid", "Helps keep pores clear", "Fragrance-free"],
+      "faqs": [
+        {"question": "How often can I use the Salicylic Acid Clarifying Cleanser?", "answer": "Start with once a day. You can move to twice a day if your skin tolerates it."},
+        {"question": "Is it suitable for dry skin?", "answer": "It is made for oily and combination skin. Dry skin users should use it only a few times a week."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/salicylic-acid-clarifying-cleanser"
+    },
+    {
+      "id": "KS-003", "name": "Micellar Cleansing Water", "category": "Cleanser", "price": 449, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Poloxamer 184", "Disodium Cocoamphodiacetate", "Cucumber Fruit Extract", "Sodium Citrate", "Phenoxyethanol"],
+      "how_to_use": "Soak a cotton pad, press on face and eyes for a few seconds, then wipe gently. Follow with a rinse-off cleanser if you wore heavy makeup.",
+      "claims": ["Removes waterproof makeup", "Ophthalmologist tested", "Alcohol-free"],
+      "faqs": [
+        {"question": "Do I need to rinse the micellar water off?", "answer": "A rinse is not required, but if you wore heavy makeup follow with a rinse-off cleanser such as the Gentle Foam Cleanser."},
+        {"question": "Can it be used around the eyes?", "answer": "Yes, it is tested for use around the eye area. Keep eyes closed while wiping."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/micellar-cleansing-water"
+    },
+    {
+      "id": "KS-004", "name": "Niacinamide 10% Clarity Serum", "category": "Serum", "price": 599, "currency": "INR",
+      "ingredients": ["Aqua", "Niacinamide", "Zinc PCA", "Glycerin", "Propanediol", "Sodium Hyaluronate", "Xanthan Gum", "Phenoxyethanol"],
+      "how_to_use": "Apply 3-4 drops to clean skin, morning and/or night, before moisturizer. Always follow with sunscreen in the morning.",
+      "claims": ["10% niacinamide with 1% zinc", "Helps reduce the look of pores and oiliness", "Fragrance-free"],
+      "faqs": [
+        {"question": "Can I use Niacinamide 10% Clarity Serum with the Vitamin C serum?", "answer": "Yes. Apply the Vitamin C 15% Brightening Serum first, wait a minute, then apply the Niacinamide serum."},
+        {"question": "Can I use it twice a day?", "answer": "Yes, it can be used morning and night."},
+        {"question": "Does it sting?", "answer": "Mild tingling can happen on first use. Do a patch test on your inner forearm for 24 hours before the first use."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/niacinamide-10-clarity-serum"
+    },
+    {
+      "id": "KS-005", "name": "Vitamin C 15% Brightening Serum", "category": "Serum", "price": 799, "currency": "INR",
+      "ingredients": ["Aqua", "Ascorbic Acid", "Ethyl Ascorbic Acid", "Ferulic Acid", "Tocopherol", "Glycerin", "Propanediol", "Sodium Hyaluronate"],
+      "how_to_use": "Apply 3-4 drops on clean, dry skin in the morning, then moisturizer and sunscreen.",
+      "claims": ["15% vitamin C blend", "Helps even the look of skin tone", "Fragrance-free"],
+      "faqs": [
+        {"question": "How should I store the Vitamin C serum?", "answer": "Keep it in a cool, dark place with the cap tightly closed. A dark orange colour means it has oxidised and should not be used."},
+        {"question": "Should I use it in the morning or at night?", "answer": "Morning is recommended, before sunscreen."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/vitamin-c-15-brightening-serum"
+    },
+    {
+      "id": "KS-006", "name": "Hyaluronic Acid Hydrating Serum", "category": "Serum", "price": 549, "currency": "INR",
+      "ingredients": ["Aqua", "Sodium Hyaluronate", "Hydrolyzed Hyaluronic Acid", "Glycerin", "Panthenol", "Betaine", "Phenoxyethanol"],
+      "how_to_use": "Apply to slightly damp skin, morning and night, then seal with a moisturizer.",
+      "claims": ["Three sizes of hyaluronic acid", "Lightweight, non-sticky", "Fragrance-free"],
+      "faqs": [
+        {"question": "Why apply it on damp skin?", "answer": "Hyaluronic acid draws water, so damp skin gives it more water to hold. Seal it in with a moisturizer."},
+        {"question": "Is it suitable for oily skin?", "answer": "Yes, the texture is a light water gel."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/hyaluronic-acid-hydrating-serum"
+    },
+    {
+      "id": "KS-007", "name": "Retinol 0.3% Night Serum", "category": "Serum", "price": 899, "currency": "INR",
+      "ingredients": ["Aqua", "Caprylic/Capric Triglyceride", "Retinol", "Squalane", "Tocopherol", "Bisabolol", "Glyceryl Stearate", "Phenoxyethanol"],
+      "how_to_use": "Use at night only. Apply a pea-sized amount to dry skin, start twice a week and build up slowly. Use sunscreen every morning.",
+      "claims": ["0.3% encapsulated retinol", "Helps with the look of fine lines", "Fragrance-free"],
+      "faqs": [
+        {"question": "Can I use the Retinol serum while pregnant?", "answer": "No. Retinol is not recommended during pregnancy or while trying to conceive. Ask your doctor."},
+        {"question": "Can I use the Retinol serum on the same night as the AHA 10% Peel Serum?", "answer": "No. Do not use the Retinol 0.3% Night Serum and the AHA 10% Exfoliating Peel Serum on the same night."},
+        {"question": "Will it make my skin peel?", "answer": "Dryness and mild flaking can happen in the first weeks. Reduce how often you use it if this happens."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/retinol-0-3-night-serum"
+    },
+    {
+      "id": "KS-008", "name": "AHA 10% Exfoliating Peel Serum", "category": "Serum", "price": 749, "currency": "INR",
+      "ingredients": ["Aqua", "Glycolic Acid", "Lactic Acid", "Sodium Hydroxide", "Glycerin", "Aloe Barbadensis Leaf Juice", "Panthenol", "Phenoxyethanol"],
+      "how_to_use": "Use at night, two nights a week. Apply a thin layer to clean, dry skin and avoid the eye area. Do not rinse off. Use sunscreen every morning.",
+      "claims": ["10% blend of glycolic and lactic acid", "Helps smooth rough texture", "Fragrance-free"],
+      "faqs": [
+        {"question": "How often can I use the AHA Peel Serum?", "answer": "Two nights a week is the maximum."},
+        {"question": "Can I use it with the Retinol serum?", "answer": "Not on the same night. Do not use the AHA 10% Exfoliating Peel Serum and the Retinol 0.3% Night Serum on the same night."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/aha-10-exfoliating-peel-serum"
+    },
+    {
+      "id": "KS-009", "name": "Azelaic Acid 10% Clear Serum", "category": "Serum", "price": 649, "currency": "INR",
+      "ingredients": ["Aqua", "Azelaic Acid", "Propanediol", "Glycerin", "Allantoin", "Xanthan Gum", "Sodium Hydroxide", "Phenoxyethanol"],
+      "how_to_use": "Apply a thin layer to clean skin once a day at first, then twice a day if comfortable. Follow with moisturizer, and sunscreen in the morning.",
+      "claims": ["10% azelaic acid", "Helps with the look of redness and marks", "Fragrance-free"],
+      "faqs": [
+        {"question": "Is Azelaic Acid serum safe in pregnancy?", "answer": "The data for this product does not say. Ask your doctor before using it."},
+        {"question": "How long until I see results?", "answer": "Skin changes vary. Consistent use for several weeks is suggested."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/azelaic-acid-10-clear-serum"
+    },
+    {
+      "id": "KS-010", "name": "Peptide Firming Serum", "category": "Serum", "price": 999, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Palmitoyl Tripeptide-1", "Palmitoyl Tetrapeptide-7", "Copper Tripeptide-1", "Sodium Hyaluronate", "Panthenol", "Phenoxyethanol"],
+      "how_to_use": "Apply 3-4 drops to face and neck, morning and night, before moisturizer.",
+      "claims": ["Multi-peptide formula", "Helps skin feel firmer and more supple", "Fragrance-free"],
+      "faqs": [
+        {"question": "Can I use the Peptide serum with Vitamin C?", "answer": "The Peptide Firming Serum contains copper peptides. Use it at a different time of day from the Vitamin C 15% Brightening Serum: Vitamin C in the morning, Peptide at night."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/peptide-firming-serum"
+    },
+    {
+      "id": "KS-011", "name": "Light Gel Moisturizer", "category": "Moisturizer", "price": 499, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Dimethicone", "Niacinamide", "Squalane", "Carbomer", "Sodium Hyaluronate", "Phenoxyethanol"],
+      "how_to_use": "Apply a pea-sized amount on face and neck, morning and night, after serums.",
+      "claims": ["Oil-free gel texture", "Contains 2% niacinamide", "Non-comedogenic tested", "Fragrance-free"],
+      "faqs": [
+        {"question": "Is the Light Gel Moisturizer good for oily skin?", "answer": "Yes, it is an oil-free gel made for oily and combination skin."},
+        {"question": "Does it contain niacinamide?", "answer": "Yes, 2% niacinamide."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/light-gel-moisturizer"
+    },
+    {
+      "id": "KS-012", "name": "Ceramide Barrier Cream", "category": "Moisturizer", "price": 649, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Ceramide NP", "Ceramide AP", "Ceramide EOP", "Cholesterol", "Shea Butter", "Cetearyl Alcohol", "Phenoxyethanol"],
+      "how_to_use": "Apply to face and neck as the last step of your routine, morning and night. Can also be used on dry patches of the body.",
+      "claims": ["Three ceramides plus cholesterol", "Helps support the skin barrier", "Fragrance-free"],
+      "faqs": [
+        {"question": "Is the Ceramide Barrier Cream suitable for sensitive skin?", "answer": "It is fragrance-free and made for dry and sensitive skin. Do a patch test first."},
+        {"question": "Is it heavy?", "answer": "It is a rich cream. Oily skin types may prefer the Light Gel Moisturizer."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/ceramide-barrier-cream"
+    },
+    {
+      "id": "KS-013", "name": "Rich Shea Night Cream", "category": "Moisturizer", "price": 699, "currency": "INR",
+      "ingredients": ["Aqua", "Shea Butter", "Glycerin", "Squalane", "Cetearyl Alcohol", "Lavandula Angustifolia Oil", "Linalool", "Phenoxyethanol"],
+      "how_to_use": "Apply a thin layer on clean face and neck as the last step of your night routine.",
+      "claims": ["Rich overnight nourishment", "Contains shea butter and squalane"],
+      "faqs": [
+        {"question": "Does the Rich Shea Night Cream contain fragrance?", "answer": "Yes. It is scented with lavender oil, which contains linalool, a known fragrance allergen."},
+        {"question": "Can I use it in the morning?", "answer": "It is designed for night use."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/rich-shea-night-cream"
+    },
+    {
+      "id": "KS-014", "name": "Mineral Sunscreen SPF 50 PA++++", "category": "Sunscreen", "price": 599, "currency": "INR",
+      "ingredients": ["Aqua", "Zinc Oxide", "Titanium Dioxide", "Caprylic/Capric Triglyceride", "Glycerin", "Tocopherol", "Phenoxyethanol"],
+      "how_to_use": "Apply two finger lengths as the last step of your morning routine, 15 minutes before going out. Reapply every 2-3 hours when outdoors.",
+      "claims": ["SPF 50 PA++++", "Zinc oxide mineral filters", "Fragrance-free"],
+      "faqs": [
+        {"question": "Does the Mineral Sunscreen leave a white cast?", "answer": "It can leave a slight white cast, especially on deeper skin tones. The Tinted Sunscreen SPF 40 is an alternative."},
+        {"question": "Is it water-resistant?", "answer": "The data for this product does not state water resistance."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/mineral-sunscreen-spf-50"
+    },
+    {
+      "id": "KS-015", "name": "Daily Gel Sunscreen SPF 50", "category": "Sunscreen", "price": 549, "currency": "INR",
+      "ingredients": ["Aqua", "Homosalate", "Ethylhexyl Salicylate", "Butyl Methoxydibenzoylmethane", "Glycerin", "Niacinamide", "Phenoxyethanol"],
+      "how_to_use": "Apply two finger lengths on face and neck as the last step in the morning. Reapply every 2-3 hours when outdoors.",
+      "claims": ["SPF 50 PA+++", "Lightweight gel, no white cast", "Contains 2% niacinamide"],
+      "faqs": [
+        {"question": "Does the Daily Gel Sunscreen leave a white cast?", "answer": "No, it is a clear gel with chemical filters."},
+        {"question": "Is it good under makeup?", "answer": "It has a light finish and can be used under makeup."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/daily-gel-sunscreen-spf-50"
+    },
+    {
+      "id": "KS-016", "name": "Tinted Sunscreen SPF 40", "category": "Sunscreen", "price": 649, "currency": "INR",
+      "ingredients": ["Aqua", "Zinc Oxide", "Iron Oxides", "Titanium Dioxide", "Squalane", "Glycerin", "Tocopherol", "Phenoxyethanol"],
+      "how_to_use": "Apply evenly on face and neck as the last step of your morning routine. Reapply every 2-3 hours when outdoors.",
+      "claims": ["SPF 40 PA+++", "One universal tint", "Mineral filters with iron oxides"],
+      "faqs": [
+        {"question": "How many shades does the Tinted Sunscreen come in?", "answer": "One universal tint that adjusts to the skin."},
+        {"question": "Can it replace foundation?", "answer": "It gives light coverage. It is not a full-coverage foundation."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/tinted-sunscreen-spf-40"
+    },
+    {
+      "id": "KS-017", "name": "Rose Water Soothing Toner", "category": "Toner", "price": 299, "currency": "INR",
+      "ingredients": ["Rosa Damascena Flower Water", "Glycerin", "Panthenol", "Sodium PCA", "Citric Acid", "Phenoxyethanol"],
+      "how_to_use": "After cleansing, spray or pat onto face. Follow with serum and moisturizer.",
+      "claims": ["Alcohol-free", "Lightly scented with rose water"],
+      "faqs": [
+        {"question": "Does the Rose Water Toner contain alcohol?", "answer": "No, it is alcohol-free."},
+        {"question": "Is it fragrance-free?", "answer": "No. It has a light natural rose scent from rose water."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/rose-water-soothing-toner"
+    },
+    {
+      "id": "KS-018", "name": "Green Tea Balancing Toner", "category": "Toner", "price": 349, "currency": "INR",
+      "ingredients": ["Aqua", "Camellia Sinensis Leaf Extract", "Niacinamide", "Glycerin", "Betaine Salicylate", "Panthenol", "Phenoxyethanol"],
+      "how_to_use": "After cleansing, apply with a cotton pad or palms, morning and night.",
+      "claims": ["Alcohol-free", "Helps balance oil", "Contains 2% niacinamide"],
+      "faqs": [
+        {"question": "Is the Green Tea Toner suitable for oily skin?", "answer": "Yes, it is made for oily and combination skin."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/green-tea-balancing-toner"
+    },
+    {
+      "id": "KS-019", "name": "Clay Detox Face Mask", "category": "Mask", "price": 549, "currency": "INR",
+      "ingredients": ["Aqua", "Kaolin", "Bentonite", "Glycerin", "Charcoal Powder", "Aloe Barbadensis Leaf Juice", "Phenoxyethanol"],
+      "how_to_use": "Apply a thin layer on clean skin, leave for 10 minutes, rinse with lukewarm water. Use once or twice a week.",
+      "claims": ["Kaolin and bentonite clay", "Helps absorb excess oil"],
+      "faqs": [
+        {"question": "How long should I leave the Clay Detox Face Mask on?", "answer": "Leave it on for 10 minutes and rinse before it fully dries."},
+        {"question": "How often can I use it?", "answer": "Once or twice a week."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/clay-detox-face-mask"
+    },
+    {
+      "id": "KS-020", "name": "Overnight Hydration Sleeping Mask", "category": "Mask", "price": 599, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Sodium Hyaluronate", "Squalane", "Panthenol", "Carbomer", "Tocopherol", "Phenoxyethanol"],
+      "how_to_use": "As the last step of your night routine, apply a thin layer and leave it on overnight. Rinse in the morning.",
+      "claims": ["Overnight hydration", "Fragrance-free"],
+      "faqs": [
+        {"question": "Can I use the Sleeping Mask every night?", "answer": "Yes, it can be used up to every night."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/overnight-hydration-sleeping-mask"
+    },
+    {
+      "id": "KS-021", "name": "Caffeine Under-Eye Cream", "category": "Eye care", "price": 699, "currency": "INR",
+      "ingredients": ["Aqua", "Caffeine", "Glycerin", "Squalane", "Sodium Hyaluronate", "Niacinamide", "Cetearyl Alcohol", "Phenoxyethanol"],
+      "how_to_use": "Dab a small amount around the orbital bone with your ring finger, morning and night. Avoid getting it into the eyes.",
+      "claims": ["Contains 2% caffeine", "Helps the look of puffiness and dark circles", "Fragrance-free"],
+      "faqs": [
+        {"question": "Can the Caffeine Under-Eye Cream be used during the day?", "answer": "Yes, morning and night. Use sunscreen on top in the morning."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/caffeine-under-eye-cream"
+    },
+    {
+      "id": "KS-022", "name": "Tinted Lip Balm SPF 15", "category": "Lip care", "price": 249, "currency": "INR",
+      "ingredients": ["Ricinus Communis Seed Oil", "Beeswax", "Shea Butter", "Octocrylene", "Tocopherol", "Iron Oxides", "Flavor"],
+      "how_to_use": "Apply as often as needed. Reapply after eating or drinking.",
+      "claims": ["SPF 15", "Sheer tint"],
+      "faqs": [
+        {"question": "Is the Tinted Lip Balm vegan?", "answer": "No. It contains beeswax."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/tinted-lip-balm-spf-15"
+    },
+    {
+      "id": "KS-023", "name": "Shea & Oat Body Lotion", "category": "Body care", "price": 449, "currency": "INR",
+      "ingredients": ["Aqua", "Glycerin", "Shea Butter", "Avena Sativa Kernel Extract", "Cetearyl Alcohol", "Dimethicone", "Parfum", "Phenoxyethanol"],
+      "how_to_use": "Massage onto body after bathing, while skin is slightly damp.",
+      "claims": ["24-hour moisture", "Contains colloidal oat"],
+      "faqs": [
+        {"question": "Can I use the Shea & Oat Body Lotion on my face?", "answer": "It is made for the body and contains added fragrance (parfum). It is not recommended for the face."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/shea-oat-body-lotion"
+    },
+    {
+      "id": "KS-024", "name": "Coffee Body Scrub", "category": "Body care", "price": 399, "currency": "INR",
+      "ingredients": ["Coffea Arabica Seed Powder", "Sugar", "Cocos Nucifera Oil", "Glycerin", "Tocopherol", "Parfum"],
+      "how_to_use": "On wet skin, massage in circular motions for a minute and rinse. Use once or twice a week. Do not use on the face or on broken skin.",
+      "claims": ["Physical exfoliation with coffee and sugar", "Smells of coffee"],
+      "faqs": [
+        {"question": "Can I use the Coffee Body Scrub on my face?", "answer": "No. It is only for the body."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/coffee-body-scrub"
+    },
+    {
+      "id": "KS-025", "name": "Zinc Anti-Dandruff Shampoo", "category": "Hair care", "price": 499, "currency": "INR",
+      "ingredients": ["Aqua", "Sodium Lauryl Sulfate", "Zinc Pyrithione", "Cocamidopropyl Betaine", "Glycerin", "Panthenol", "Parfum", "Phenoxyethanol"],
+      "how_to_use": "Massage into wet scalp, leave for 2 minutes, rinse well. Use twice a week, or as directed by your doctor.",
+      "claims": ["Contains zinc pyrithione", "Helps control flaking"],
+      "faqs": [
+        {"question": "How often should I use the Zinc Anti-Dandruff Shampoo?", "answer": "Twice a week."},
+        {"question": "Is it safe for coloured hair?", "answer": "The data for this product does not say."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/zinc-anti-dandruff-shampoo"
+    },
+    {
+      "id": "KS-026", "name": "Argan Smoothing Hair Serum", "category": "Hair care", "price": 599, "currency": "INR",
+      "ingredients": ["Cyclopentasiloxane", "Dimethiconol", "Argania Spinosa Kernel Oil", "Tocopherol", "Parfum"],
+      "how_to_use": "Apply 2-3 drops on damp or dry hair lengths and ends. Do not apply on the scalp.",
+      "claims": ["Reduces frizz", "Adds shine"],
+      "faqs": [
+        {"question": "Can I apply the Argan Hair Serum on my scalp?", "answer": "No. Apply it to lengths and ends only."}
+      ],
+      "source_url": "https://demo.kiruva.example/products/argan-smoothing-hair-serum"
+    }
+  ]
+}

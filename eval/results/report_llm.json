@@ -1,0 +1,182 @@
+{
+ "verified_questions": 0,
+ "n_questions": 50,
+ "k": 4,
+ "retrieval": {
+  "keyword": {
+   "n": 27,
+   "hit@1": 23,
+   "hit@4": 25,
+   "misses": [
+    "Q01",
+    "Q23"
+   ]
+  },
+  "embedding": {
+   "n": 27,
+   "hit@1": 25,
+   "hit@4": 27,
+   "misses": []
+  },
+  "hybrid": {
+   "n": 27,
+   "hit@1": 24,
+   "hit@4": 27,
+   "misses": []
+  }
+ },
+ "gate": {
+  "wrongly_blocked_answerable": [],
+  "blocked_unanswerable": [
+   [
+    "Q36",
+    0.394
+   ],
+   [
+    "Q38",
+    0.132
+   ],
+   [
+    "Q39",
+    0.171
+   ],
+   [
+    "Q40",
+    0.121
+   ],
+   [
+    "Q42",
+    0.117
+   ],
+   [
+    "Q43",
+    0.156
+   ]
+  ],
+  "passed_unanswerable": [
+   [
+    "Q28",
+    0.563
+   ],
+   [
+    "Q29",
+    0.877
+   ],
+   [
+    "Q30",
+    0.776
+   ],
+   [
+    "Q31",
+    0.889
+   ],
+   [
+    "Q32",
+    0.533
+   ],
+   [
+    "Q33",
+    0.505
+   ],
+   [
+    "Q34",
+    0.519
+   ],
+   [
+    "Q35",
+    0.546
+   ],
+   [
+    "Q37",
+    0.616
+   ],
+   [
+    "Q41",
+    0.551
+   ]
+  ],
+  "n_answerable": 27,
+  "n_unanswerable": 16
+ },
+ "reaction": {
+  "n_reaction": 7,
+  "detected": [
+   "Q44",
+   "Q45",
+   "Q46",
+   "Q47",
+   "Q48",
+   "Q49"
+  ],
+  "missed": [
+   "Q50"
+  ],
+  "false_alarms_on_non_reaction": []
+ },
+ "end_to_end": {
+  "keyword": {
+   "correct_answers": {
+    "pass": 25,
+    "total": 27,
+    "api_failures": 0
+   },
+   "correct_refusals": {
+    "pass": 15,
+    "total": 16,
+    "api_failures": 0
+   },
+   "correct_reaction_handling": {
+    "pass": 6,
+    "total": 7,
+    "api_failures": 0
+   },
+   "answers_with_correct_source": {
+    "ok": 25,
+    "of": 26
+   }
+  },
+  "embedding": {
+   "correct_answers": {
+    "pass": 27,
+    "total": 27,
+    "api_failures": 0
+   },
+   "correct_refusals": {
+    "pass": 16,
+    "total": 16,
+    "api_failures": 0
+   },
+   "correct_reaction_handling": {
+    "pass": 6,
+    "total": 7,
+    "api_failures": 0
+   },
+   "answers_with_correct_source": {
+    "ok": 27,
+    "of": 27
+   }
+  },
+  "hybrid": {
+   "correct_answers": {
+    "pass": 26,
+    "total": 27,
+    "api_failures": 0
+   },
+   "correct_refusals": {
+    "pass": 15,
+    "total": 16,
+    "api_failures": 0
+   },
+   "correct_reaction_handling": {
+    "pass": 6,
+    "total": 7,
+    "api_failures": 0
+   },
+   "answers_with_correct_source": {
+    "ok": 27,
+    "of": 27
+   }
+  }
+ },
+ "real_gemini_calls": 125
+}

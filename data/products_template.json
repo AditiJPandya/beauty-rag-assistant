@@ -1,0 +1,29 @@
+{
+  "_instructions": [
+    "Fill this file by hand and save it as data/products.json (20-30 products).",
+    "Delete this _instructions key and the example product (id 'EXAMPLE-000') before use.",
+    "Use only facts you can verify. Leave a field as null or [] if unknown - never guess.",
+    "Write claims, how_to_use and FAQ answers in your OWN words (short paraphrase), not pasted marketing text.",
+    "source_url must be the page you checked the facts on. The assistant shows it to users.",
+    "price is a number in INR (null if unknown). ingredients is a list of INCI names as printed on the pack/page."
+  ],
+  "products": [
+    {
+      "id": "EXAMPLE-000",
+      "name": "Example Vitamin C Serum (FAKE - delete me)",
+      "category": "Serum",
+      "price": 0,
+      "currency": "INR",
+      "ingredients": ["Aqua", "Example Ingredient A", "Example Ingredient B"],
+      "how_to_use": "Apply 3-4 drops on clean face in the morning. Follow with sunscreen.",
+      "claims": ["Example claim 1", "Example claim 2"],
+      "faqs": [
+        {
+          "question": "Can I use it at night?",
+          "answer": "Example answer taken from the FAQ section."
+        }
+      ],
+      "source_url": "https://example.com/products/example"
+    }
+  ]
+}
