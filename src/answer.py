@@ -8,6 +8,7 @@ ask() always returns a dict:
 """
 import json
 import re
+import time
 
 from src import config
 from src.chunking import make_chunks
@@ -74,6 +75,22 @@ def build_prompt(question, passages):
     return f"Passages:\n{numbered}\n\nQuestion: {question}\n\nAnswer:"
 
 
+RETRY_DELAYS = (2, 5)  # seconds; only for temporary server errors
+
+
+def with_retry(call, delays=RETRY_DELAYS):
+    """Retry when Google says "busy" (500/503). Anything else, such as a bad key
+    or a used-up quota (429), fails at once: waiting a few seconds would not help."""
+    for delay in delays:
+        try:
+            return call()
+        except Exception as exc:
+            if getattr(exc, "code", None) not in (500, 503):
+                raise
+            time.sleep(delay)
+    return call()
+
+
 def gemini_llm(prompt):
     """Call Gemini. Raises on any failure (missing key, network, quota...)."""
     if not config.GEMINI_API_KEY:
@@ -81,13 +98,13 @@ def gemini_llm(prompt):
     from google import genai
     from google.genai import types
     client = genai.Client(api_key=config.GEMINI_API_KEY)
-    resp = client.models.generate_content(
+    resp = with_retry(lambda: client.models.generate_content(
         model=config.GEMINI_MODEL,
         contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT, temperature=0,
             response_mime_type="application/json", response_schema=RESPONSE_SCHEMA),
-    )
+    ))
     text = (resp.text or "").strip()
     if not text:
         raise RuntimeError("Gemini returned no text (blocked or empty)")

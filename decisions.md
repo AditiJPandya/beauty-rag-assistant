@@ -300,6 +300,12 @@ How to read this: 27 and 16 questions, so one question is 3.7 and 6.3 points. Th
 - Re-graded on the same cached model replies (0 new calls): answers keyword 26/27, embedding 27/27, hybrid 27/27; refusals unchanged.
 - **Read with care:** Q18 now passes by construction. The keyword Q01 pass is **false**: the answer is still about the wrong serum, and the grader is satisfied by words in the appended text. Keyword is really 25/27. This shows the keyword-based grader can be fooled by longer answers; hand grading is needed.
 
+## D34. Retry on temporary Gemini errors (found on the live app)
+
+- The deployed app showed `503 UNAVAILABLE` ("high demand") and fell back to passages, as designed (D22).
+- Now: 500/503 are retried twice (after 2 s and 5 s), then fall back as before. 429 (quota) and 4xx are not retried, because a short wait does not help.
+- Trade-off: when Gemini is busy the user waits longer before seeing the passages. A long outage is not solved by this.
+
 ---
 
 ## Open questions (assumptions until answered)

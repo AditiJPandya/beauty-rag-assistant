@@ -135,3 +135,32 @@ def test_usage_answer_includes_full_directions(question, field, tmp_path):
 def test_compatibility_answer_gets_no_directions(tmp_path):
     r = usage_bot("faq", tmp_path).ask("Can I use it with the AHA serum?")
     assert "Full directions" not in r["text"]
+
+
+# ---- retry on temporary Gemini errors ----
+class ApiError(Exception):
+    def __init__(self, code):
+        self.code = code
+
+
+def failing(codes):
+    calls = []
+    def call():
+        calls.append(1)
+        if len(calls) <= len(codes):
+            raise ApiError(codes[len(calls) - 1])
+        return "ok"
+    return call, calls
+
+
+def test_busy_server_is_retried():
+    call, calls = failing([503, 503])
+    assert answer.with_retry(call, delays=(0, 0)) == "ok" and len(calls) == 3
+
+
+@pytest.mark.parametrize("codes,n_calls", [([503, 503, 503], 3), ([429], 1), ([400], 1)])
+def test_retry_gives_up(codes, n_calls):
+    call, calls = failing(codes)
+    with pytest.raises(ApiError):
+        answer.with_retry(call, delays=(0, 0))
+    assert len(calls) == n_calls

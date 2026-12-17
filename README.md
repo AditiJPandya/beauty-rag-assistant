@@ -24,7 +24,7 @@ pip install -r requirements.txt
 copy .env.example .env        # then put your key in .env: GEMINI_API_KEY=...
 python -m streamlit run app.py
 python -m src.ask "how do I use the vitamin C serum?"   # command-line version
-python -m pytest -q                                      # 62 tests, no network or key needed
+python -m pytest -q                                      # 66 tests, no network or key needed
 python -m src.evaluate            # retrieval + gate numbers, no key needed
 python -m src.evaluate --llm      # also end-to-end with Gemini (~100+ calls, 15 minutes to 2 hours on the free tier)
 ```
@@ -90,6 +90,6 @@ src/safety.py         reaction detector + log
 src/evaluate.py       all measurements
 data/products.json    fictional catalogue
 eval/questions.json   50 draft questions
-tests/                62 tests
+tests/                66 tests
 decisions.md          every decision, failure and measured result
 ```
